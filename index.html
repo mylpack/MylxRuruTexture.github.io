@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYL License Manager</title>
+<link rel="icon" href="">
+<meta name="theme-color" content="#050505">
+<style>
+:root{--bg:#0a0812;--card:rgba(28,21,46,.72);--bd:#33284f;--tx:#efeaf9;--mu:#a095bd;--ac:#a855f7;--ac2:#6d28d9;--ok:#34d399;--bad:#f87171;--gl:rgba(168,85,247,.35);color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-t=d]){--bg:#f4f0fb;--card:rgba(255,255,255,.85);--bd:#ddd3ef;--tx:#1f1830;--mu:#6b6285;--ac:#7c3aed;--ac2:#5b21b6;--gl:rgba(124,58,237,.22);color-scheme:light}:root:not([data-t=d]) .lg{filter:invert(1);mix-blend-mode:multiply}}
+:root[data-t=l]{--bg:#f4f0fb;--card:rgba(255,255,255,.85);--bd:#ddd3ef;--tx:#1f1830;--mu:#6b6285;--ac:#7c3aed;--ac2:#5b21b6;--gl:rgba(124,58,237,.22);color-scheme:light}
+:root[data-t=l] .lg{filter:invert(1);mix-blend-mode:multiply}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;background:radial-gradient(900px 420px at 50% -120px,var(--gl),transparent 70%),var(--bg) fixed}
+.w{max-width:780px;margin:0 auto;padding:18px 16px 40px}
+.hero{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:16px;border:1px solid var(--bd);border-radius:18px;background:var(--card);backdrop-filter:blur(10px);box-shadow:0 10px 40px -18px var(--gl)}
+.lg{width:76px;height:76px;flex:none;mix-blend-mode:screen;filter:drop-shadow(0 0 14px var(--gl))}
+.hero>div{flex:1;min-width:0}
+h1{font-size:21px;margin:0;line-height:1.2;background:linear-gradient(90deg,var(--tx),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{display:block;margin-top:4px;color:var(--mu);-webkit-text-fill-color:var(--mu);font-weight:400;font-size:12.5px}
+h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:9px;letter-spacing:.2px}
+h2 i{font-style:normal;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:9px;width:24px;height:24px;display:grid;place-items:center;font-size:12px;box-shadow:0 4px 12px -3px var(--gl)}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;backdrop-filter:blur(10px);animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+input,button{font:inherit;color:inherit}
+input[type=text],input[type=number]{width:100%;background:transparent;border:1px solid var(--bd);border-radius:11px;padding:10px 12px;transition:.15s}
+input[type=text]:focus,input[type=number]:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--gl)}
+button{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:11px;padding:10px 16px;cursor:pointer;font-weight:600;transition:.15s;box-shadow:0 6px 16px -8px var(--gl)}
+button:hover{transform:translateY(-1px);filter:brightness(1.08)}button:active{transform:none}
+button.g{background:transparent;border:1px solid var(--bd);color:var(--tx);box-shadow:none}
+button.g:hover{border-color:var(--ac)}
+button.x{background:transparent;color:var(--bad);padding:6px 10px;box-shadow:none}
+button:disabled{opacity:.5}
+#ex{width:100%;padding:13px;font-size:15px}
+.r{display:flex;gap:8px;flex-wrap:wrap}.r>*{flex:1 1 auto}.r>input{flex:2 1 140px}
+.drop{display:block;border:2px dashed var(--bd);border-radius:16px;padding:30px 12px;text-align:center;color:var(--mu);cursor:pointer;transition:.15s;background:linear-gradient(180deg,transparent,var(--gl))}
+.drop:hover,.drop.on{border-color:var(--ac);color:var(--tx)}
+.mu{color:var(--mu);font-size:13px}
+.li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--bd)}
+.li:first-child{border-top:0}.li b{display:block}.li .n{flex:1;min-width:0;overflow-wrap:anywhere}
+.sw{appearance:none;-webkit-appearance:none;width:44px;height:25px;border-radius:13px;background:var(--bd);position:relative;cursor:pointer;flex:none;transition:.2s}
+.sw:checked{background:var(--ok)}.sw::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.35)}.sw:checked::after{left:22px}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.k input{text-align:center;font-size:18px;font-weight:700;letter-spacing:1px}
+.k label,.f label{font-size:12px;color:var(--mu);display:block;margin-bottom:4px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+pre{margin:0;white-space:pre-wrap;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.18);border:1px solid var(--bd);border-radius:11px;padding:11px;max-height:220px;overflow:auto}
+#msg{margin:10px 0 0;font-size:13px;min-height:18px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.bar{height:7px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ok))}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);margin:8px 6px 0 0}
+.th{width:40px;height:40px;flex:none;border-radius:8px;image-rendering:pixelated;background:repeating-conic-gradient(var(--bd) 0 25%,transparent 0 50%) 0 0/10px 10px;object-fit:contain}
+.ch{padding:5px 12px;font-size:13px}.st{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--gl);color:var(--tx);margin-left:6px}
+select{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:10px 12px;width:100%}
+.ck{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu);margin-top:10px}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;margin-bottom:6px;background:linear-gradient(var(--bg) 70%,transparent)}
+.nav a{white-space:nowrap;font-size:13px;color:var(--mu);text-decoration:none;border:1px solid var(--bd);border-radius:99px;padding:4px 13px;background:var(--card)}.nav a:hover{color:var(--tx);border-color:var(--ac)}
+section{scroll-margin-top:56px}
+textarea{width:100%;min-height:210px;background:rgba(0,0,0,.18);color:var(--tx);border:1px solid var(--bd);border-radius:11px;padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.82);display:grid;place-items:center;z-index:20;text-align:center;padding:16px}
+#md img{max-width:90vw;max-height:65vh;image-rendering:pixelated;background:repeating-conic-gradient(#2c2442 0 25%,#171126 0 50%) 0 0/16px 16px;border-radius:10px}
+footer{text-align:center;margin-top:18px}
+@media(max-width:420px){.lg{width:60px;height:60px}h1{font-size:18px}}
+[hidden]{display:none!important}
+
+:root{--bg:#050505;--card:rgba(15,15,15,.84);--bd:#2c2c2c;--tx:#f4f4f4;--mu:#9b9b9b;--ac:#fff;--ac2:#b8b8b8;--ok:#e8e8e8;--bad:#ff8b8b;--gl:rgba(255,255,255,.10);--bt:#000;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-t=d]){--bg:#f0f0f0;--card:rgba(255,255,255,.92);--bd:#d2d2d2;--tx:#0a0a0a;--mu:#5c5c5c;--ac:#000;--ac2:#3b3b3b;--ok:#111;--bad:#c62828;--gl:rgba(0,0,0,.09);--bt:#fff;color-scheme:light}}
+:root[data-t=d]{--bg:#050505;--card:rgba(15,15,15,.84);--bd:#2c2c2c;--tx:#f4f4f4;--mu:#9b9b9b;--ac:#fff;--ac2:#b8b8b8;--ok:#e8e8e8;--bad:#ff8b8b;--gl:rgba(255,255,255,.10);--bt:#000;color-scheme:dark}
+:root[data-t=l]{--bg:#f0f0f0;--card:rgba(255,255,255,.92);--bd:#d2d2d2;--tx:#0a0a0a;--mu:#5c5c5c;--ac:#000;--ac2:#3b3b3b;--ok:#111;--bad:#c62828;--gl:rgba(0,0,0,.09);--bt:#fff;color-scheme:light}
+::selection{background:var(--ac);color:var(--bt)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(var(--gl) 1px,transparent 1.2px) 0 0/22px 22px;opacity:.55;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+button{color:var(--bt);background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px -10px var(--ac)}
+button.g,button.x{color:var(--tx);background:transparent}button.x{color:var(--bad)}
+button:hover{box-shadow:0 0 18px -4px var(--ac)}
+h2 i{color:var(--bt);background:var(--ac);box-shadow:none;border-radius:6px}
+h1{letter-spacing:.5px;text-transform:uppercase;font-size:19px}
+.hero{border-color:var(--ac2);box-shadow:0 0 0 1px var(--bd),0 14px 50px -20px var(--ac)}
+.c{transition:border-color .2s}.c:hover{border-color:var(--ac2)}
+.sw:checked::after{background:var(--bt)}.sw{border:1px solid var(--bd)}
+.bar i{background:linear-gradient(90deg,var(--ac2),var(--ac))}
+input[type=range]{accent-color:var(--ac);width:100%}
+.nav a:hover{background:var(--ac);color:var(--bt)}
+.drop{border-color:var(--ac2)}
+pre{background:var(--bg)}
+*{scrollbar-width:thin;scrollbar-color:var(--ac2) transparent}
+#vc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.vch{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:12px;padding:8px 10px;cursor:pointer}
+.vch:has(input:checked){border-color:var(--ac)}.vch img{width:34px;height:34px;margin-left:auto}
+.dt{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid var(--bd)}
+#gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.gf{margin:0;text-align:center;font-size:11px;color:var(--mu);overflow:hidden}.gf img.th{width:100%;height:auto;aspect-ratio:1;cursor:zoom-in}.gf figcaption{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:3px}
+.li{flex-wrap:wrap}.li .n{flex:1 1 150px}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:30;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.mo textarea{flex:1;min-height:55vh;color:#eee;background:#0b0b0b}
+#xc{max-width:100%;image-rendering:pixelated;touch-action:none;border:1px solid var(--bd);background:repeating-conic-gradient(#333 0 25%,#222 0 50%) 0 0/16px 16px;align-self:center}
+input[type=color]{width:46px;height:40px;padding:2px;border:1px solid var(--bd);border-radius:10px;background:transparent}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+.stc{border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center;background:var(--bg)}.stc b{display:block;font-size:20px}.stc span{font-size:11px;color:var(--mu)}
+.fb{display:grid;grid-template-columns:minmax(80px,30%) 1fr 64px;gap:8px;align-items:center;font-size:12px;margin:5px 0}.fb em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fb u{text-decoration:none;display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ac2),var(--ac))}.fb s{text-decoration:none;color:var(--mu);text-align:right}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;z-index:60;max-width:90vw;padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--ac2);backdrop-filter:blur(12px);transition:.25s;pointer-events:none;font-size:13px}#toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{border-color:var(--bad)}
+#up{position:fixed;right:14px;bottom:18px;width:42px;height:42px;border-radius:50%;padding:0;z-index:15}
+.sc{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.sc button{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid var(--bd)}
+#fullDrop{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(0,0,0,.75);color:#fff;font-size:20px;font-weight:700;border:4px dashed #fff}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="hero"><img class="lg" src="data:image/png;base64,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" alt="Logo MYL" width="76" height="76"><div><h1>MYL License Manager<small>Kelola lisensi pack Bedrock apa pun, bukan hanya MYL, langsung di browser. Tanpa server, file tidak diunggah.</small></h1></div><button class="g" id="th" title="Ganti tema">◐</button></header>
+<nav class="nav"><a href="#sa">Analisis</a><a href="#sk">Kunci</a><a href="#s2">Lisensi</a><a href="#s3">Kode</a><a href="#s4">Info</a><a href="#s5">Warna</a><a href="#s6">Resolusi</a><a href="#s7">Berkas</a><a href="#sg">Galeri</a><a href="#sb">Gabung</a><a href="#st">Teks</a><a href="#so">Optimasi</a><a href="#sx">Alat</a><a href="#s8">Ekspor</a></nav>
+
+<section class="c">
+ <h2><i>1</i>Pilih pack</h2>
+ <label class="drop" id="dz"><input type="file" id="fi" accept=".mcpack,.zip" hidden>Ketuk atau seret file <b>.mcpack</b> ke sini</label>
+ <button class="g" id="nb" style="width:100%;margin-top:10px">Atau buat pack kosong baru</button>
+ <div id="msg"></div>
+ <div id="sum" class="mu" hidden></div>
+</section>
+
+<div id="app" hidden>
+<section class="c" id="sd"><h2><i>★</i>Dasbor pack</h2><div class="dash" id="ds"></div><div id="fb"></div>
+<div class="r" style="margin-top:10px"><button class="g" id="vv">Validasi pack</button><button class="g" id="pz">Kompres PNG (lossless)</button><button class="g" id="dz2">Unduh PNG terpilih (ZIP)</button></div>
+<pre id="vo" style="margin-top:10px" hidden></pre><p class="mu" id="pq" style="margin:8px 0 0">Kompres PNG menulis ulang gambar tanpa metadata; tekstur _normal, _mer, _heightmap dilewati agar data aman.</p></section>
+<section class="c" id="sa2"><h2><i>✦</i>Tampilan &amp; pintasan</h2><label class="mu">Warna aksen</label><div class="sc" id="sc"></div>
+<p class="mu" style="margin:10px 0 0">Pintasan: <b>Ctrl+S</b> unduh pack · <b>Ctrl+K</b> cari berkas · seret .mcpack ke mana saja di halaman · peringatan otomatis jika keluar sebelum ekspor.</p></section>
+<section class="c" id="sa"><h2><i>i</i>Analisis pack</h2><pre id="an"></pre>
+ <div class="r" style="margin-top:10px"><button id="sc">Pindai detail tekstur</button><button class="g" id="sr" disabled>Unduh laporan (.txt)</button></div>
+ <pre id="dd" style="margin-top:10px;max-height:420px" hidden></pre></section>
+<section class="c" id="sk">
+ <h2><i>L</i>Layar kunci lisensi</h2>
+ <p class="mu" id="ks" style="margin:0 0 10px"></p>
+ <div id="kf" hidden>
+  <label class="ck" id="ijl" style="margin:0 0 10px"><input type="checkbox" id="ij"> Pasang layar kunci lisensi ke pack ini saat ekspor</label>
+  <label class="ck" style="margin:0 0 10px"><input type="checkbox" id="lx" checked> Lock berlapis: pasang banyak lock terpisah (hapus 1 file, lock lain tetap mengunci)</label>
+  <div style="max-width:220px;margin-bottom:10px"><label class="mu" style="display:block;margin-bottom:4px">Total lock (1–30)</label><input type="number" id="ln" value="20" min="1" max="30"></div>
+  <div class="f"><div><label>Judul</label><input type="text" id="lt" value="LISENSI TIDAK VALID"></div><div><label>Nama pemilik atau brand</label><input type="text" id="lb"></div><div style="grid-column:1/-1"><label>Pesan</label><input type="text" id="lm" value="Pack ini tidak dilisensikan untuk akun ini."></div></div>
+  <p class="mu" style="margin:8px 0 0">Layar kunci dipasang di menu utama. Isi nomor kontak di kartu Info pack, lalu aktifkan gamertag di kartu Pemegang lisensi. Tanpa pemegang lisensi aktif, semua akun akan terkunci.</p>
+ </div>
+</section>
+
+<section class="c" id="s2">
+ <h2><i>2</i>Pemegang lisensi</h2>
+ <div class="r"><input type="text" id="hn" placeholder="Gamertag (persis, huruf besar/kecil berpengaruh)" maxlength="16"><input type="text" id="hc" placeholder="Catatan (opsional)" maxlength="60"><button id="ha">Tambah</button></div>
+ <div id="hl" style="margin-top:8px"></div>
+ <div class="r" style="margin-top:10px"><button class="g" id="rx">Ekspor daftar</button><button class="g" id="ri">Impor daftar</button><input type="file" id="rf" accept=".json" hidden></div>
+ <p class="mu" style="margin:8px 0 0">Daftar ini tersimpan di browser ini. Hanya akun yang saklarnya aktif yang lolos dari layar kunci.</p>
+</section>
+
+<section class="c" id="s3">
+ <h2><i>3</i>Kode slider (3 kode)</h2>
+ <div class="k"><div><label>Kode 1</label><input type="number" id="k0"></div><div><label>Kode 2</label><input type="number" id="k1"></div><div><label>Kode 3</label><input type="number" id="k2"></div></div>
+ <div class="r"><button class="g" id="kg">Acak kode baru</button><button class="g" id="kr">Kembalikan</button></div>
+ <p class="mu" id="kn" style="margin:8px 0 0"></p>
+</section>
+
+<section class="c" id="s4">
+ <h2><i>4</i>Info pack</h2>
+ <div class="f">
+  <div><label>Nama pack</label><input type="text" id="pn"></div>
+  <div><label>Versi (x.y.z)</label><div class="r" style="flex-wrap:nowrap"><input type="text" id="pv"><button class="g" id="pb">+1</button></div></div>
+  <div><label>Nomor kontak di layar kunci</label><input type="text" id="pc"></div>
+  <div><label>Deskripsi pack</label><input type="text" id="pd"></div>
+  <div><label>Ikon pack (otomatis jadi 256×256)</label><button class="g" id="pi" style="width:100%">Pilih gambar ikon</button><input type="file" id="pif" accept="image/*" hidden></div>
+ </div>
+</section>
+
+<section class="c" id="s5">
+ <h2><i>5</i>Warna tekstur</h2>
+ <div class="r" style="align-items:center;flex-wrap:nowrap"><img id="cp" class="th" style="width:64px;height:64px" alt="Pratinjau"><div style="flex:1">
+ <label class="mu">Hue (geser warna): <b id="vh">0</b>°</label><input type="range" id="ch" min="-180" max="180" value="0" style="width:100%">
+ <label class="mu">Saturasi: <b id="vs">100</b>%</label><input type="range" id="cs" min="0" max="300" value="100" style="width:100%">
+ <label class="mu">Kecerahan: <b id="vb">100</b>%</label><input type="range" id="cb" min="0" max="200" value="100" style="width:100%"></div></div>
+ <div class="r" style="margin-top:10px"><button class="g" id="cr">Reset warna</button><button class="g" id="cu">Preset ungu</button></div>
+ <p class="mu" id="cw" style="margin:8px 0 0">Berlaku untuk semua tekstur PNG (UI ikut dikecualikan jika opsi di kartu Resolusi dicentang).</p>
+</section>
+
+<section class="c" id="s6">
+ <h2><i>6</i>Resolusi tekstur</h2>
+ <div class="f"><div><label>Perkecil semua tekstur menjadi</label><select id="sf"><option value="1">100% (asli)</option><option value="0.5">50% (mis. 128 jadi 64)</option><option value="0.25">25% (mis. 128 jadi 32)</option><option value="0.125">12,5% (mis. 128 jadi 16)</option></select></div>
+ <div><label>Hanya tekstur dengan sisi terpanjang ≥ (px)</label><input type="number" id="sm" value="64" min="1"></div></div>
+ <label class="ck"><input type="checkbox" id="su" checked> Jangan ubah tekstur UI (textures/ui)</label>
+ <p class="mu" id="si" style="margin:8px 0 0"></p>
+</section>
+
+<section class="c" id="s7">
+ <h2><i>7</i>Editor berkas pack: edit teks, edit gambar, ganti nama, hapus</h2>
+ <input type="text" id="fq" placeholder="Cari berkas, mis. totem, sword, particle">
+ <label class="ck"><input type="checkbox" id="fx"> Pakai regex (mis. totem.*\.png$)</label>
+ <div class="r" style="margin-top:8px"><button class="g ch" data-q="totem">totem</button><button class="g ch" data-q="sword">sword</button><button class="g ch" data-q="axe">axe</button><button class="g ch" data-q="shield">shield</button><button class="g ch" data-q="elytra">elytra</button><button class="g ch" data-q="particle">particle</button></div>
+ <select id="fo" style="margin-top:8px"><option value="n">Urut nama</option><option value="s">Urut ukuran terbesar</option></select>
+ <p class="mu" id="fc" style="margin:10px 0 0"></p><div id="fl"></div>
+ <button class="g" id="fm" style="width:100%;margin-top:8px">Tampilkan lebih banyak</button>
+ <div class="r" style="margin-top:10px"><button class="g" id="bb">Kosongkan semua PNG hasil</button><button class="g" id="bd">Hapus semua hasil</button></div>
+ <label class="ck"><input type="checkbox" id="fz" checked> Saat mengganti PNG, samakan ukuran dengan file asli</label>
+ <input type="file" id="fp" hidden>
+ <p class="mu" style="margin:8px 0 0">Kosongkan = jadi transparan (item tidak terlihat, pack tetap valid). Hapus = berkas dibuang, tekstur bisa tampil rusak di game.</p>
+</section>
+
+<section class="c" id="sg">
+ <h2><i>G</i>Galeri tekstur</h2>
+ <input type="text" id="gq" placeholder="Filter galeri, mis. items/ atau totem">
+ <p class="mu" id="gc" style="margin:8px 0"></p><div id="gl"></div>
+ <div class="r" style="margin-top:10px"><button class="g" id="gp">‹ Sebelumnya</button><button class="g" id="gn">Berikutnya ›</button></div>
+</section>
+
+<section class="c" id="sb">
+ <h2><i>B</i>Bandingkan dan gabung pack</h2>
+ <button class="g" id="bp0" style="width:100%">Pilih pack kedua (.mcpack)</button><input type="file" id="bf" accept=".mcpack,.zip" hidden>
+ <pre id="bo" style="margin-top:10px" hidden></pre>
+ <div class="f" style="margin-top:10px"><div><label>Jika berkas sama sudah ada</label><select id="bp"><option value="over">Timpa dengan versi pack kedua</option><option value="skip">Lewati, pertahankan pack ini</option></select></div></div>
+ <button id="bm" style="width:100%;margin-top:10px" disabled>Gabungkan pack kedua ke pack ini</button>
+ <p class="mu" style="margin:8px 0 0">manifest.json, ikon, dan berkas lisensi tidak ikut digabung. Penggabungan tidak bisa dibatalkan; muat ulang pack untuk mengulang. Definisi UI yang bentrok perlu dicek manual.</p>
+</section>
+
+<section class="c" id="st">
+ <h2><i>T</i>Cari dan ganti teks massal</h2>
+ <div class="f"><div><label>Teks yang dicari</label><input type="text" id="tf"></div><div><label>Diganti dengan</label><input type="text" id="tr"></div><div><label>Jenis berkas (pisahkan koma)</label><input type="text" id="te" value="json,lang,txt"></div></div>
+ <div class="r" style="margin-top:10px"><button class="g" id="tp">Hitung kemunculan</button><button id="ta">Terapkan ke pack</button></div>
+ <p class="mu" id="tq" style="margin:8px 0 0">Huruf besar/kecil dibedakan. Berguna untuk mengganti nama clan atau teks di seluruh pack. Tidak bisa dibatalkan.</p>
+</section>
+
+<section class="c" id="so">
+ <h2><i>O</i>Optimasi pack</h2>
+ <label class="ck" style="margin:0 0 6px"><input type="checkbox" id="oj" checked> Hapus berkas sampah (.DS_Store, Thumbs.db, __MACOSX, .psd, .bak, .tmp)</label>
+ <label class="ck" style="margin:0 0 10px"><input type="checkbox" id="om" checked> Perkecil JSON (hapus spasi; JSON berisi komentar dilewati)</label>
+ <button id="oa" style="width:100%">Jalankan optimasi</button><p class="mu" id="oq" style="margin:8px 0 0"></p>
+</section>
+
+<section class="c" id="sx">
+ <h2><i>8</i>Alat lanjutan</h2>
+ <div class="r"><button class="g" id="dp">Cari tekstur duplikat</button><button class="g" id="pe">Ekspor profil</button><button class="g" id="pm">Impor profil</button><input type="file" id="pf" accept=".json" hidden></div>
+ <pre id="dr" style="margin-top:10px" hidden></pre>
+ <label class="mu" style="display:block;margin:14px 0 4px">Editor manifest.json (lanjutan)</label>
+ <textarea id="mj" spellcheck="false"></textarea>
+ <div class="r" style="margin-top:8px"><button class="g" id="mv">Validasi dan terapkan</button><button class="g" id="mr">Muat ulang dari pack</button></div>
+ <label class="ck">Kompresi ekspor: <select id="cl" style="width:auto"><option value="6">Seimbang</option><option value="1">Cepat</option><option value="9">Terkecil</option><option value="0">Tanpa kompresi</option></select></label>
+ <label class="mu" style="display:block;margin:14px 0 4px">Riwayat ekspor</label><pre id="hx"></pre>
+ <button class="x" id="hc">Hapus riwayat</button>
+</section>
+
+<section class="c" id="s8">
+ <h2><i>9</i>Ekspor</h2>
+ <pre id="df">Belum ada perubahan.</pre>
+ <div class="r" style="margin-top:10px"><button id="ex">Unduh pack baru (.mcpack)</button></div>
+ <div class="bar" id="pb2" hidden><i></i></div>
+</section>
+</div>
+<footer class="mu">© MYL Clan · Tip: simpan file ini sebagai <b>index.html</b> di GitHub Pages atau hosting statis mana pun.</footer>
+</div>
+
+<div id="ed" class="mo" hidden>
+ <b id="et" style="overflow-wrap:anywhere"></b><span class="mu" id="es"></span>
+ <textarea id="ea" spellcheck="false" wrap="off"></textarea>
+ <div class="r"><button id="eg">Simpan</button><button class="g" id="ef">Format JSON</button><button class="g" id="ec2">Tutup</button></div>
+</div>
+<div id="xm" class="mo" hidden>
+ <b id="xs"></b>
+ <canvas id="xc"></canvas>
+ <div class="r" style="align-items:center"><input type="color" id="xk" value="#ffffff" style="flex:none"><button class="g xb" data-t="pen">Pensil</button><button class="g xb" data-t="era">Hapus</button><button class="g xb" data-t="fill">Isi</button><button class="g xb" data-t="pick">Pipet</button></div>
+ <div class="r"><button class="g" id="xa">↔ Balik H</button><button class="g" id="xb2">↕ Balik V</button><button class="g" id="xr2">⟳ Putar 90°</button><button class="g" id="xu">Urungkan</button></div>
+ <div class="r"><button id="xg">Simpan gambar</button><button class="g" id="xq">Batal</button></div>
+</div>
+<div id="md" hidden><div><img id="mi" alt=""><p class="mu" id="mt"></p><button class="g" id="mx">Tutup</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'"></script>
+<script>
+const $=s=>document.querySelector(s),LS='myl_license_registry_v1';
+let zip=null,S=null;
+const today=()=>new Date().toISOString().slice(0,10);
+const rd=async p=>(await zip.file(p).async('string')).replace(/^\uFEFF/,'');
+const msg=(m,bad)=>{const e=$('#msg');e.textContent=m;e.className=bad?'bad':'ok'};
+const getReg=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}};
+const saveReg=()=>{try{localStorage.setItem(LS,JSON.stringify(S.reg.map(({n,note,d})=>({n,note,d}))))}catch(e){}};
+const verArr=v=>(Array.isArray(v)?v:String(v).split('.')).map(x=>parseInt(x)||0).slice(0,3);
+
+document.querySelector('link[rel=icon]').href=document.querySelector('.lg').src;
+/* tema */
+(()=>{try{const t=localStorage.getItem('myl_theme');if(t)document.documentElement.dataset.t=t}catch(e){}})();
+$('#th').onclick=()=>{const r=document.documentElement,d=r.dataset.t==='d'||(!r.dataset.t&&!matchMedia('(prefers-color-scheme:light)').matches);r.dataset.t=d?'l':'d';try{localStorage.setItem('myl_theme',r.dataset.t)}catch(e){}};
+
+/* muat pack */
+async function load(f){
+ if(typeof JSZip==='undefined')return msg('Library JSZip gagal dimuat. Periksa koneksi internet lalu muat ulang.',1);
+ msg('Membaca pack…');
+ try{zip=await JSZip.loadAsync(f)}catch(e){return msg('File bukan .mcpack/.zip yang valid.',1)}
+ if(!zip.file('manifest.json'))return msg('manifest.json tidak ditemukan di root pack.',1);
+ let man;try{man=JSON.parse(await rd('manifest.json'))}catch(e){return msg('manifest.json rusak.',1)}
+ S={man,lock:null,locks:[],kf:[],keys:[0,0,0],range:[0,999],reg:[],src:f.name,res:{f:1,min:64,ui:true},ops:new Map(),col:{h:0,s:100,b:100},lim:60,icon:null};
+ const names=Object.keys(zip.files).filter(n=>/\.json$/i.test(n)&&!zip.files[n].dir&&!/^(textures|models|animations|sounds)\//.test(n));
+ const kc={};let hs=[];
+ for(let i=0;i<names.length;i+=40)await Promise.all(names.slice(i,i+40).map(async n=>{
+  const t=await rd(n);let hit=false;
+  t.replace(/myl:k([123])'\)\s*==\s*(\d+)/g,(m,k,v)=>{kc[k]=kc[k]||{};kc[k][v]=(kc[k][v]||0)+1;hit=true});
+  if(hit)S.kf.push(n);
+  if(/"license_lock"/.test(t)&&/#playername\s*=\s*'/.test(t)){S.locks.push(n);S.lock=S.lock||n;for(const m of t.matchAll(/#playername\s*=\s*'([^']+)'/g))hs.push(m[1]);const c=/"text"\s*:\s*"Kontak:\s*([^"]*)"/.exec(t);S.contact=c?c[1]:'';if(S.locks.length===1){const a1=/"(?:title|ttl_\w+)"\s*:\s*\{[^}]*?"text"\s*:\s*"([^"]*)"/.exec(t),a2=/"(?:desc|dsc_\w+)"\s*:\s*\{[^}]*?"text"\s*:\s*"([^"]*)"/.exec(t),a3=/Hubungi owner (.*?) untuk membeli lisensi/.exec(t);if(a1)$('#lt').value=a1[1];if(a2)$('#lm').value=a2[1];if(a3)$('#lb').value=a3[1]}}
+ }));
+ for(const k of [1,2,3])if(kc[k])S.keys[k-1]=+Object.entries(kc[k]).sort((a,b)=>b[1]-a[1])[0][0];
+ (man.settings||[]).forEach(s=>{if(/^myl:k[123]$/.test(s.name||'')&&s.max!=null)S.range=[s.min??0,s.max]});
+ if(zip.file('myl_license.json')){try{hs.push(...(JSON.parse(await rd('myl_license.json')).holders||[]))}catch(e){}}
+ S.contact=S.contact||'';
+ const reg=getReg();
+ hs.forEach(n=>{if(!reg.find(r=>r.n===n))reg.push({n,note:'',d:today()})});
+ S.reg=reg.map(r=>({...r,on:hs.includes(r.n)}));
+ S.init={on:S.reg.filter(r=>r.on).map(r=>r.n).sort().join(),keys:S.keys.join(),name:man.header.name,ver:verArr(man.header.version).join('.'),contact:S.contact};
+ S.name=man.header.name;S.desc=man.header.description||'';S.ver=verArr(man.header.version);S.keys0=[...S.keys];
+ saveReg();$('#app').hidden=false;$('#mj').value=JSON.stringify(man,null,2);
+ const s=$('#sum');s.hidden=false;s.innerHTML='';
+ [['Pack',S.name+' v'+S.ver.join('.')],['File',Object.keys(zip.files).length+' berkas'],['Layar kunci',S.lock?S.locks.length+' lock':'TIDAK ditemukan'],['Berkas berisi kode',S.kf.length]].forEach(([a,b])=>{const t=document.createElement('span');t.className='tag';t.textContent=a+': '+b;s.append(t)});
+ msg(S.lock?'Pack dimuat.':'Pack dimuat, tapi layar kunci tidak ditemukan. Perubahan pemegang lisensi hanya masuk ke daftar dan LICENSE.',!S.lock);
+ render();
+}
+
+/* render */
+function render(){
+ const L=$('#hl');L.innerHTML='';
+ if(!S.reg.length)L.innerHTML='<p class="mu">Belum ada pemegang lisensi.</p>';
+ S.reg.forEach((r,i)=>{
+  const d=document.createElement('div');d.className='li';
+  const sw=document.createElement('input');sw.type='checkbox';sw.className='sw';sw.checked=r.on;sw.onchange=()=>{r.on=sw.checked;diff()};
+  const n=document.createElement('div');n.className='n';const b=document.createElement('b');b.textContent=r.n;const m=document.createElement('span');m.className='mu';m.textContent=(r.note?r.note+' · ':'')+'ditambah '+r.d;n.append(b,m);
+  const x=document.createElement('button');x.className='x';x.textContent='Hapus';x.onclick=()=>{if(confirm('Hapus '+r.n+' dari daftar?')){S.reg.splice(i,1);saveReg();render()}};
+  d.append(sw,n,x);L.append(d);
+ });
+ [0,1,2].forEach(i=>$('#k'+i).value=S.keys[i]);
+ $('#kn').textContent='Rentang slider di pack: '+S.range[0]+'–'+S.range[1]+'. Mengubah kode membuat kode lama semua pemain tidak berlaku.';
+ $('#pn').value=S.name;$('#pv').value=S.ver.join('.');$('#pc').value=S.contact;$('#pd').value=S.desc;
+ files();info();colui();gal();$('#s3').hidden=!S.kf.length;$('#ks').textContent=S.lock?'Layar kunci terdeteksi: '+S.locks.length+' lock terpisah. Pemegang lisensi yang aktif menentukan siapa yang lolos.':'Pack ini belum punya layar kunci lisensi (bukan pack MYL atau belum dipasang). Kamu bisa memasangnya di bawah, jadi lisensi berlaku untuk pack apa pun.';$('#kf').hidden=false;$('#ijl').hidden=!!S.lock;if(!$('#lb').value)$('#lb').value=S.name;diff();
+}
+function diff(){
+ const L=[],on=S.reg.filter(r=>r.on).map(r=>r.n);
+ const a=S.init.on?S.init.on.split(','):[];
+ on.filter(x=>!a.includes(x)).forEach(x=>L.push('+ lisensi: '+x));
+ a.filter(x=>!on.includes(x)).forEach(x=>L.push('- lisensi dicabut: '+x));
+ if(S.keys.join()!==S.init.keys)L.push('~ kode: '+S.init.keys+' → '+S.keys.join()+' ('+S.kf.length+' berkas)');
+ if(S.name!==S.init.name)L.push('~ nama: '+S.init.name+' → '+S.name);
+ if(S.ver.join('.')!==S.init.ver)L.push('~ versi: '+S.init.ver+' → '+S.ver.join('.'));
+ if(S.contact!==S.init.contact)L.push('~ kontak: '+S.init.contact+' → '+S.contact);
+ if(S.inj&&!S.lock)L.push('+ pasang layar kunci lisensi baru');{const w=lockWant(),h=S.locks.length;if((S.lock||S.inj)&&w!==h)L.push('+ lock berlapis: '+h+' → '+w+' lock terpisah')}if((S.lock||S.inj)&&!on.length)L.push('! peringatan: tidak ada pemegang lisensi aktif, semua akun (termasuk kamu) akan terkunci');
+ if(S.col.h||S.col.s!==100||S.col.b!==100)L.push('~ warna tekstur: hue '+S.col.h+'°, saturasi '+S.col.s+'%, kecerahan '+S.col.b+'%');
+ if(S.icon)L.push('~ ikon pack diganti');if(S.desc!==(S.man.header.description||''))L.push('~ deskripsi diubah');
+ if(S.res.f<1)L.push('~ resolusi tekstur: '+Math.round(S.res.f*1000)/10+'% (sisi ≥ '+S.res.min+'px)');
+ const o=[...S.ops];o.slice(0,15).forEach(([p,x])=>L.push((x.t==='del'?'- hapus: ':x.t==='blank'?'~ kosongkan: ':'~ ganti: ')+p));if(o.length>15)L.push('… dan '+(o.length-15)+' berkas lain');
+ $('#df').textContent=L.length?L.join('\n'):'Belum ada perubahan.';
+}
+
+/* aksi */
+$('#ha').onclick=()=>{
+ const n=$('#hn').value.trim();
+ if(!/^[A-Za-z0-9 _-]{1,16}$/.test(n))return msg('Gamertag tidak valid (maks. 16 karakter: huruf, angka, spasi, _ atau -).',1);
+ if(S.reg.find(r=>r.n===n))return msg('Gamertag sudah ada di daftar.',1);
+ S.reg.push({n,note:$('#hc').value.trim(),d:today(),on:true});saveReg();$('#hn').value=$('#hc').value='';msg('Ditambahkan: '+n);render();
+};
+$('#hn').onkeydown=e=>{if(e.key==='Enter')$('#ha').click()};
+[0,1,2].forEach(i=>$('#k'+i).oninput=e=>{S.keys[i]=parseInt(e.target.value)||0;diff()});
+$('#kg').onclick=()=>{const [lo,hi]=S.range,u=new Uint32Array(3);crypto.getRandomValues(u);S.keys=[...u].map(x=>lo+x%(hi-lo+1));render()};
+$('#kr').onclick=()=>{S.keys=[...S.keys0];render()};
+$('#pn').oninput=e=>{S.name=e.target.value;diff()};
+$('#pc').oninput=e=>{S.contact=e.target.value.replace(/"/g,'');diff()};
+$('#pv').oninput=e=>{if(/^\d+\.\d+\.\d+$/.test(e.target.value)){S.ver=verArr(e.target.value);diff()}};
+$('#pb').onclick=()=>{S.ver[2]++;$('#pv').value=S.ver.join('.');diff()};
+$('#rx').onclick=()=>dl(new Blob([JSON.stringify(S.reg.map(({n,note,d})=>({n,note,d})),null,2)],{type:'application/json'}),'myl-pemegang-lisensi.json');
+$('#ri').onclick=()=>$('#rf').click();
+$('#rf').onchange=async e=>{try{const a=JSON.parse(await e.target.files[0].text());let c=0;a.forEach(r=>{if(r&&/^[A-Za-z0-9 _-]{1,16}$/.test(r.n)&&!S.reg.find(x=>x.n===r.n)){S.reg.push({n:r.n,note:String(r.note||'').slice(0,60),d:r.d||today(),on:false});c++}});saveReg();msg(c+' gamertag diimpor (nonaktif, aktifkan manual).');render()}catch(x){msg('File daftar tidak valid.',1)}e.target.value=''};
+
+/* ekspor */
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+$('#ex').onclick=async()=>{
+ try{
+  await proc();
+  const on=S.reg.filter(r=>r.on).map(r=>r.n);
+  const expr=on.length?"(not ("+on.map(n=>"(#playername = '"+n+"')").join(' or ')+"))":"(not (#playername = '__none__'))";
+  if(S.lock||S.inj)await ensureLocks();
+  for(const lf of S.locks){let t=await rd(lf);
+   t=t.replace(/("source_property_name"\s*:\s*")\(not[^"]*#playername[^"]*(")/,(m,a,b)=>a+expr+b);
+   t=t.replace(/("text"\s*:\s*"Kontak:\s*)[^"]*(")/,(m,a,b)=>a+S.contact+b);zip.file(lf,t)}
+  if(S.keys.join()!==S.init.keys)for(const n of S.kf){const t=await rd(n);zip.file(n,t.replace(/(myl:k([123])'\)\s*==\s*)\d+/g,(m,a,k)=>a+S.keys[k-1]))}
+  const m=JSON.parse(JSON.stringify(S.man)),arr=Array.isArray(S.man.header.version),v=arr?[...S.ver]:S.ver.join('.');
+  m.header.name=S.name;if(S.desc!==(S.man.header.description||''))m.header.description=S.desc;m.header.version=v;(m.modules||[]).forEach(x=>x.version=arr?[...S.ver]:S.ver.join('.'));
+  m.metadata=m.metadata||{};m.metadata.license='Licensed to '+(on.join(' & ')||'-')+' - see LICENSE.txt';
+  zip.file('manifest.json',JSON.stringify(m,null,2));
+  zip.file('myl_license.json',JSON.stringify(Object.assign({holders:on},S.kf.length?{keys:[S.keys]}:{}),null,2));
+  if(zip.file('LICENSE.txt')){let t=await rd('LICENSE.txt');t=t.replace(/^(Licensed to\s*:\s*).*$/m,(x,a)=>a+on.join(', '));zip.file('LICENSE.txt',t)}else if(on.length)zip.file('LICENSE.txt','LICENSE - '+S.name+'\n\nLicensed to : '+on.join(', ')+'\nDate issued : '+today()+'\n\nPack ini hanya boleh dipakai oleh pemegang lisensi di atas. Dilarang menyebarkan ulang tanpa izin pemilik pack.\n')
+  const bar=$('#pb2');bar.hidden=false;
+  const blob=await zip.generateAsync({type:'blob',compression:+$('#cl').value?'DEFLATE':'STORE',compressionOptions:{level:+$('#cl').value||1}},p=>{bar.firstChild.style.width=p.percent.toFixed(0)+'%'});
+  if(S.cap){S.capBlob=blob;bar.hidden=true;return}
+  dl(blob,(S.name.replace(/[^\w.-]+/g,'_')||'pack')+'.mcpack');bar.hidden=true;hist(S.name+' v'+S.ver.join('.'),$('#df').textContent);
+  S.init={on:on.slice().sort().join(),keys:S.keys.join(),name:S.name,ver:S.ver.join('.'),contact:S.contact};S.keys0=[...S.keys];S.ops.clear();S.res.f=1;S.col={h:0,s:100,b:100};colui();$('#sf').value='1';files();info();diff();
+  msg('Selesai. Impor file .mcpack hasil unduhan ke Minecraft.');
+ }catch(e){msg('Gagal mengekspor: '+e.message,1)}
+};
+
+
+/* resolusi + hapus/ganti berkas */
+const cv=(src,w,h,fl)=>new Promise(r=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';if(fl)x.filter=fl;if(src)x.drawImage(src,0,0,w,h);c.toBlob(r,'image/png')});
+const isPng=n=>/\.png$/i.test(n);
+const kb=n=>{const d=zip.files[n]._data;return d&&d.uncompressedSize?(d.uncompressedSize/1024).toFixed(1)+' KB':''};
+function info(){ana();(async()=>{const ic=zip.file('pack_icon.png');if(ic&&!$('#cp').getAttribute('src'))$('#cp').src=URL.createObjectURL(await ic.async('blob'))})();const n=Object.keys(zip.files).filter(x=>/^textures\/.+\.png$/i.test(x)).length;$('#si').textContent=n+' tekstur PNG. Pakai 50% atau 25% agar frame animasi tetap rapi.'}
+$('#sf').onchange=e=>{S.res.f=+e.target.value;diff()};
+$('#sm').oninput=e=>{S.res.min=parseInt(e.target.value)||1;diff()};
+$('#su').onchange=e=>{S.res.ui=e.target.checked};
+function files(){
+ const q0=$('#fq').value.trim(),q=q0.toLowerCase(),L=$('#fl');let re=null;if($('#fx').checked&&q0){try{re=new RegExp(q0,'i')}catch(e){msg('Regex tidak valid.',1)}}L.innerHTML='';
+ S.hit=Object.keys(zip.files).filter(n=>!zip.files[n].dir&&(re?re.test(n):(!q||n.toLowerCase().includes(q))));S.hit.sort($('#fo').value==='s'?(a,b)=>sz(b)-sz(a):undefined);$('#fm').hidden=S.hit.length<=S.lim;
+ $('#fc').textContent=S.hit.length+' berkas cocok'+(S.hit.length>S.lim?' ('+S.lim+' pertama ditampilkan)':'');
+ S.hit.slice(0,S.lim).forEach(p=>{
+  const o=S.ops.get(p),d=document.createElement('div');d.className='li';
+  const im=document.createElement('img');im.className='th';
+  if(isPng(p))zip.file(p).async('blob').then(b=>{im.src=URL.createObjectURL(b);im.style.cursor='zoom-in';im.onclick=()=>{$('#mi').src=im.src;$('#mt').textContent=p+' · '+im.naturalWidth+'×'+im.naturalHeight;$('#md').hidden=false}});else im.style.visibility='hidden';
+  const n=document.createElement('div');n.className='n';const b=document.createElement('b');b.style.fontSize='13px';b.textContent=p;
+  const m=document.createElement('span');m.className='mu';m.textContent=kb(p);if(o){const t=document.createElement('span');t.className='st';t.textContent=o.t==='del'?'dihapus':o.t==='blank'?'dikosongkan':'diganti';m.append(t)}
+  n.append(b,m);d.append(im,n);
+  const add=(t,fn,c)=>{const x=document.createElement('button');x.className=c||'g ch';x.textContent=t;x.onclick=fn;d.append(x)};
+  if(!o){if(isPng(p))add('Edit gambar',()=>pe(p));else if(/\.(json|lang|txt|mcfunction|material|properties|js|md)$/i.test(p))add('Edit teks',()=>te(p));add('Nama',()=>rn(p));add('Unduh',async()=>dl(await zip.file(p).async('blob'),p.split('/').pop()))}
+  if(o)add('Batal',()=>{S.ops.delete(p);files();diff()});
+  else{add('Ganti',()=>{S.rp=p;$('#fp').click()});if(isPng(p))add('Kosongkan',()=>{S.ops.set(p,{t:'blank'});files();diff()});add('Hapus',()=>{S.ops.set(p,{t:'del'});files();diff()},'x')}
+  L.append(d);
+ });
+}
+$('#fq').oninput=()=>{S.lim=60;files()};$('#fo').onchange=files;$('#fm').onclick=()=>{S.lim+=60;files()};
+document.querySelectorAll('.ch[data-q]').forEach(b=>b.onclick=()=>{$('#fq').value=b.dataset.q;files()});
+$('#fp').onchange=e=>{const f=e.target.files[0];if(f&&S.rp){S.ops.set(S.rp,{t:'rep',blob:f,name:f.name});files();diff()}e.target.value=''};
+$('#bb').onclick=()=>{const l=S.hit.filter(isPng);if(l.length&&confirm('Kosongkan '+l.length+' PNG?')){l.forEach(p=>S.ops.set(p,{t:'blank'}));files();diff()}};
+$('#bd').onclick=()=>{if(S.hit.length&&confirm('Hapus '+S.hit.length+' berkas?')){S.hit.forEach(p=>S.ops.set(p,{t:'del'}));files();diff()}};
+async function proc(){
+ if(S.icon){zip.file('pack_icon.png',S.icon);S.icon=null}
+ for(const [p,o] of S.ops){
+  if(o.t==='del'){zip.remove(p);continue}
+  let d=null;
+  if(isPng(p)&&zip.file(p)){try{const bm=await createImageBitmap(new Blob([await zip.file(p).async('uint8array')],{type:'image/png'}));d=[bm.width,bm.height]}catch(e){}}
+  if(o.t==='blank')zip.file(p,await cv(null,(d||[16,16])[0],(d||[16,16])[1]));
+  else if(isPng(p)&&(o.blob.type||'').startsWith('image/')){const bm=await createImageBitmap(o.blob),fit=$('#fz').checked&&d;zip.file(p,await cv(bm,fit?d[0]:bm.width,fit?d[1]:bm.height))}
+  else zip.file(p,o.blob);
+ }
+ const col=S.col.h||S.col.s!==100||S.col.b!==100;
+ if(S.res.f<1||col){
+  const l=Object.keys(zip.files).filter(n=>/^textures\/.+\.png$/i.test(n)&&!S.ops.has(n)&&!(S.res.ui&&/^textures\/ui\//i.test(n)));
+  for(let i=0;i<l.length;i++){
+   if(i%20===0)msg('Memproses tekstur '+i+'/'+l.length+'…');
+   try{const bm=await createImageBitmap(new Blob([await zip.file(l[i]).async('uint8array')],{type:'image/png'}));
+    const sc=S.res.f<1&&Math.max(bm.width,bm.height)>=S.res.min?S.res.f:1;if(sc===1&&!col)continue;
+    zip.file(l[i],await cv(bm,Math.max(1,Math.round(bm.width*sc)),Math.max(1,Math.round(bm.height*sc)),col?fstr():null))}catch(e){}
+  }
+ }
+ msg('Mengemas pack…');
+}
+
+
+/* analisis, warna, ikon, deskripsi */
+const sz=n=>(zip.files[n]._data||{}).uncompressedSize||0;
+const fstr=()=>'hue-rotate('+S.col.h+'deg) saturate('+S.col.s+'%) brightness('+S.col.b+'%)';
+function colui(){$('#ch').value=S.col.h;$('#cs').value=S.col.s;$('#cb').value=S.col.b;$('#vh').textContent=S.col.h;$('#vs').textContent=S.col.s;$('#vb').textContent=S.col.b;$('#cp').style.filter=fstr();
+ $('#cw').textContent=('filter' in CanvasRenderingContext2D.prototype)?'Berlaku untuk semua tekstur PNG (tekstur UI ikut dikecualikan jika opsi di kartu Resolusi dicentang).':'Peringatan: browser ini (mis. Safari) tidak mendukung filter warna. Pakai Chrome atau Firefox.'}
+[['ch','h'],['cs','s'],['cb','b']].forEach(([i,k])=>$('#'+i).oninput=e=>{S.col[k]=+e.target.value;colui();diff()});
+$('#cr').onclick=()=>{S.col={h:0,s:100,b:100};colui();diff()};
+$('#cu').onclick=()=>{S.col={h:270,s:130,b:100};colui();diff()};
+$('#pd').oninput=e=>{S.desc=e.target.value;diff()};
+$('#pi').onclick=()=>$('#pif').click();
+$('#pif').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const bm=await createImageBitmap(f);S.icon=await cv(bm,256,256);$('#cp').src=URL.createObjectURL(S.icon);msg('Ikon baru siap, akan dipakai saat ekspor.');diff()}catch(x){msg('Gambar ikon tidak valid.',1)}e.target.value=''};
+function ana(){
+ const ns=Object.keys(zip.files).filter(n=>!zip.files[n].dir),tot=ns.reduce((a,n)=>a+sz(n),0),fo={};
+ ns.forEach(n=>{const k=n.includes('/')?n.split('/')[0]:'(root)';fo[k]=fo[k]||[0,0];fo[k][0]++;fo[k][1]+=sz(n)});
+ const mb=b=>(b/1048576).toFixed(2)+' MB',L=['Total: '+ns.length+' berkas, '+mb(tot)+' (belum dikompres)','','Per folder:'];
+ Object.entries(fo).sort((a,b)=>b[1][1]-a[1][1]).slice(0,8).forEach(([k,v])=>L.push('  '+k+': '+v[0]+' berkas, '+mb(v[1])));
+ L.push('','Berkas terbesar:');ns.sort((a,b)=>sz(b)-sz(a)).slice(0,6).forEach(n=>L.push('  '+(sz(n)/1024).toFixed(0)+' KB  '+n));
+ const u=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,m=S.man,w=[];
+ if(!u.test(m.header.uuid||''))w.push('UUID header tidak valid');
+ if((m.modules||[]).some(x=>x.uuid===m.header.uuid))w.push('UUID modul sama dengan UUID header');
+ if(!zip.file('pack_icon.png'))w.push('pack_icon.png tidak ada');
+ if(!m.header.min_engine_version)w.push('min_engine_version kosong');
+ if(tot>150*1048576)w.push('Pack lebih dari 150 MB, berat untuk perangkat HP');
+ L.push('','Pemeriksaan: '+(w.length?'':'tidak ada masalah ditemukan'));w.forEach(x=>L.push('  ! '+x));
+ $('#an').textContent=L.join('\n');
+}
+
+
+/* alat lanjutan */
+const LH='myl_export_hist_v1',getH=()=>{try{return JSON.parse(localStorage.getItem(LH))||[]}catch(e){return[]}};
+function hx(){const a=getH();$('#hx').textContent=a.length?a.map(x=>x.t+'  '+x.n+'  ('+x.d+')').join('\n'):'Belum ada ekspor.'}
+function hist(n,d){const a=getH();a.unshift({t:new Date().toLocaleString('id-ID'),n,d:(d==='Belum ada perubahan.'?0:d.split('\n').length)+' perubahan'});try{localStorage.setItem(LH,JSON.stringify(a.slice(0,25)))}catch(e){}hx()}
+$('#hc').onclick=()=>{try{localStorage.removeItem(LH)}catch(e){}hx()};
+$('#fx').onchange=files;
+$('#mx').onclick=()=>$('#md').hidden=true;$('#md').onclick=e=>{if(e.target.id==='md')$('#md').hidden=true};
+$('#mr').onclick=()=>{$('#mj').value=JSON.stringify(S.man,null,2)};
+$('#mv').onclick=()=>{try{const o=JSON.parse($('#mj').value),h=o.header||{};
+ if(!h.name||!h.uuid||!h.version||!Array.isArray(o.modules))throw new Error('header (name, uuid, version) dan modules wajib ada');
+ S.man=o;S.name=h.name;S.desc=h.description||'';S.ver=verArr(h.version);render();msg('Manifest valid dan diterapkan.')}catch(e){msg('Manifest tidak valid: '+e.message,1)}};
+$('#dp').onclick=async()=>{
+ const l=Object.keys(zip.files).filter(n=>isPng(n)&&!zip.files[n].dir),g={},o=$('#dr');o.hidden=false;
+ for(let i=0;i<l.length;i++){if(i%50===0)o.textContent='Memindai '+i+'/'+l.length+'…';
+  const u=await zip.file(l[i]).async('uint8array'),d=[...new Uint8Array(await crypto.subtle.digest('SHA-1',u))].map(b=>b.toString(16).padStart(2,'0')).join('');(g[d]=g[d]||[]).push([l[i],u.length])}
+ const ds=Object.values(g).filter(a=>a.length>1).sort((a,b)=>b.length-a.length);let w=0;ds.forEach(a=>w+=a[0][1]*(a.length-1));
+ o.textContent=ds.length+' grup duplikat dari '+l.length+' PNG. Potensi hemat '+(w/1024).toFixed(0)+' KB (laporan saja, tidak mengubah pack).\n\n'+ds.slice(0,12).map(a=>a.length+'x  '+a.slice(0,3).map(x=>x[0]).join('  |  ')).join('\n');
+};
+$('#pe').onclick=()=>dl(new Blob([JSON.stringify({v:1,holders:S.reg.filter(r=>r.on).map(r=>r.n),keys:S.keys,res:S.res,col:S.col,contact:S.contact,name:S.name,desc:S.desc},null,2)],{type:'application/json'}),'myl-profil.json');
+$('#pm').onclick=()=>$('#pf').click();
+$('#pf').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());
+ if(Array.isArray(o.holders)){S.reg.forEach(r=>r.on=o.holders.includes(r.n));o.holders.forEach(n=>{if(/^[A-Za-z0-9 _-]{1,16}$/.test(n)&&!S.reg.find(r=>r.n===n))S.reg.push({n,note:'',d:today(),on:true})});saveReg()}
+ if(Array.isArray(o.keys)&&o.keys.length===3)S.keys=o.keys.map(x=>parseInt(x)||0);
+ if(o.res){S.res={f:+o.res.f||1,min:+o.res.min||64,ui:o.res.ui!==false};$('#sf').value=String(S.res.f);$('#sm').value=S.res.min;$('#su').checked=S.res.ui}
+ if(o.col)S.col={h:+o.col.h||0,s:+o.col.s||100,b:+o.col.b||100};
+ if(typeof o.contact==='string')S.contact=o.contact.replace(/"/g,'');if(o.name)S.name=String(o.name);if(typeof o.desc==='string')S.desc=o.desc;
+ render();msg('Profil diterapkan. Periksa pratinjau lalu ekspor.')}catch(x){msg('File profil tidak valid.',1)}e.target.value=''};
+hx();
+
+
+/* pemindai detail tekstur */
+async function scan(){
+ const o=$('#dd');o.hidden=false;
+ const all=Object.keys(zip.files).filter(n=>!zip.files[n].dir),ex={};
+ all.forEach(n=>{const e=n.includes('.')?n.split('.').pop().toLowerCase():'(tanpa)';ex[e]=(ex[e]||0)+1});
+ const png=all.filter(n=>/^textures\/.+\.png$/i.test(n)),cat={},hist=[0,0,0,0,0,0,0,0],ct={},an=[],np2=[],big=[];let px=0,ok=0;
+ const B=[16,32,64,128,256,512,1024,1e12],isP=v=>v>0&&(v&(v-1))===0,N=['≤16','≤32','≤64','≤128','≤256','≤512','≤1024','>1024'];
+ for(let i=0;i<png.length;i++){
+  if(i%40===0)o.textContent='Memindai '+i+'/'+png.length+' PNG…';
+  const u=await zip.file(png[i]).async('uint8array');if(u.length<26||u[1]!==80)continue;ok++;
+  const w=((u[16]<<24)|(u[17]<<16)|(u[18]<<8)|u[19])>>>0,h=((u[20]<<24)|(u[21]<<16)|(u[22]<<8)|u[23])>>>0,t=u[25],pr=png[i].split('/'),c=pr.length>2?pr[1]:'(root)';
+  const k=cat[c]=cat[c]||{n:0,b:0,px:0,mx:0};k.n++;k.b+=u.length;k.px+=w*h;k.mx=Math.max(k.mx,w,h);
+  hist[B.findIndex(x=>Math.max(w,h)<=x)]++;ct[t]=(ct[t]||0)+1;px+=w*h;
+  if(h>w&&h%w===0)an.push([png[i],w,h]);if(!isP(w)||!isP(h))np2.push([png[i],w,h]);big.push([png[i],w,h]);
+ }
+ const mb=b=>(b/1048576).toFixed(2)+' MB',mx=Math.max(...hist,1),bar=n=>'█'.repeat(Math.round(n/mx*18)),T={0:'grayscale',2:'RGB',3:'palet',4:'gray+alpha',6:'RGBA'};
+ const L=['=== LAPORAN TEKSTUR: '+S.name+' v'+S.ver.join('.')+' ===','',
+  'PNG di textures/: '+ok+' berkas, total '+(px/1e6).toFixed(2)+' juta piksel','Perkiraan memori GPU (RGBA + mipmap): ~'+mb(px*4*1.33),'',
+  'Distribusi resolusi (sisi terpanjang):'];
+ hist.forEach((n,i)=>n&&L.push('  '+N[i].padEnd(7)+String(n).padStart(5)+'  '+bar(n)));
+ L.push('','Per kategori:');
+ Object.entries(cat).sort((a,b)=>b[1].px-a[1].px).forEach(([c,k])=>L.push('  '+c.padEnd(14)+String(k.n).padStart(5)+' berkas  maks '+k.mx+'px  '+mb(k.b)));
+ L.push('','Format warna PNG: '+Object.entries(ct).map(([t,n])=>(T[t]||'tipe '+t)+' '+n).join(', '));
+ L.push('','Tekstur animasi (strip vertikal): '+an.length);
+ an.sort((a,b)=>b[2]/b[1]-a[2]/a[1]).slice(0,8).forEach(a=>L.push('  '+(a[2]/a[1])+' frame  '+a[1]+'×'+a[2]+'  '+a[0]));
+ L.push('','Ukuran bukan pangkat dua: '+np2.length+(np2.length?' (bisa bermasalah di mipmap/atlas)':''));
+ np2.slice(0,6).forEach(a=>L.push('  '+a[1]+'×'+a[2]+'  '+a[0]));
+ L.push('','Tekstur terbesar:');big.sort((a,b)=>b[1]*b[2]-a[1]*a[2]).slice(0,8).forEach(a=>L.push('  '+a[1]+'×'+a[2]+'  '+a[0]));
+ const cn=r=>all.filter(n=>r.test(n)).length;
+ L.push('','Isi pack:','  model/geometry: '+cn(/^models\//),'  entity: '+cn(/^entity\//),'  attachable: '+cn(/^attachables\//),'  animasi: '+cn(/^animations?\//)+'  render controller: '+cn(/^render_controllers\//),'  partikel: '+cn(/^particles\//),'  suara: '+cn(/^sounds\//),'  bahasa: '+cn(/^texts\//),'  berkas bertema totem: '+cn(/totem/i));
+ L.push('','Tipe berkas: '+Object.entries(ex).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([e,n])=>e+' '+n).join(', '));
+ S.rep=L.join('\n');o.textContent=S.rep;$('#sr').disabled=false;
+}
+$('#sc').onclick=()=>scan().catch(e=>msg('Pemindaian gagal: '+e.message,1));
+$('#sr').onclick=()=>dl(new Blob([S.rep],{type:'text/plain'}),'laporan-'+(S.name.replace(/[^\w.-]+/g,'_')||'pack')+'.txt');
+
+
+/* pasang layar kunci ke pack apa pun */
+$('#ij').onchange=e=>{S.inj=e.target.checked;diff()};
+const blk=()=>new Promise(r=>{const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,4,4);c.toBlob(r,'image/png')});
+const lbl=(t,y,col,sc)=>({type:'label',font_type:'smooth',color:col,text:t,font_scale_factor:sc||1,anchor_from:'center',anchor_to:'center',offset:[0,y],layer:2});
+function lockJson(t,m,b,c){
+ const acc=lbl('',55,[.6,.6,.6]);acc.bindings=[{binding_name:'#playername'},{binding_type:'view',source_property_name:'#playername',target_property_name:'#text'}];
+ return JSON.stringify({namespace:'myl_license',license_lock:{type:'input_panel',modal:true,consume_event:true,layer:9000,size:['400%','400%'],
+  bindings:[{binding_name:'#playername'},{binding_type:'view',source_property_name:"(not (#playername = '__none__'))",target_property_name:'#visible'}],
+  controls:[{bg:{type:'image',texture:'textures/ui/myl_license/black',size:['100%','100%'],layer:1}},{title:lbl(t,-45,[.94,.3,.3],2)},{desc:lbl(m,-12,[.9,.9,.9])},{contact:lbl('Hubungi owner '+b+' untuk membeli lisensi.',10,[.7,.7,.7])},{number:lbl('Kontak: '+c,30,[1,1,1])},{account:acc}]}},null,2);
+}
+async function injectLock(){
+ const t=$('#lt').value.trim()||'LISENSI TIDAK VALID',m=$('#lm').value.trim()||'Pack ini tidak dilisensikan untuk akun ini.',b=$('#lb').value.trim()||S.name;
+ let d={ui_defs:[]};
+ if(zip.file('ui/_ui_defs.json')){try{d=JSON.parse(await rd('ui/_ui_defs.json'))}catch(e){throw new Error('ui/_ui_defs.json pack ini tidak bisa dibaca otomatis (mungkin berisi komentar)')}}
+ let s={namespace:'start'};
+ if(zip.file('ui/start_screen.json')){try{s=JSON.parse(await rd('ui/start_screen.json'))}catch(e){throw new Error('ui/start_screen.json pack ini tidak bisa diubah otomatis (mungkin berisi komentar)')}}
+ d.ui_defs=d.ui_defs||[];['ui/myl_license_lock.json','ui/start_screen.json'].forEach(f=>{if(!d.ui_defs.includes(f))d.ui_defs.push(f)});
+ const sc=s.start_screen_content=s.start_screen_content||{};sc.modifications=sc.modifications||[];
+ sc.modifications.push({array_name:'controls',operation:'insert_back',value:[{'license_lock@myl_license.license_lock':{}}]});
+ zip.file('ui/myl_license_lock.json',lockJson(t,m,b,S.contact||'-'));
+ zip.file('textures/ui/myl_license/black.png',await blk());
+ zip.file('ui/_ui_defs.json',JSON.stringify(d,null,2));zip.file('ui/start_screen.json',JSON.stringify(s,null,2));
+ S.lock='ui/myl_license_lock.json';S.locks=[S.lock];S.inj=false;
+}
+
+
+/* ===== lock berlapis: banyak lock terpisah, hapus 1 file -> sisanya tetap mengunci ===== */
+const LKN=['myl','aegis','bastion','citadel','dominus','ember','fenrir','golem','hydra','ignis','jormun','kraken','lupus','myth','nyx','onyx','pyre','quasar','raven','sable','titan','umbra','vortex','wraith','xeno','ymir','zephyr','argus','basilisk','cerberus'];
+const lkPath=n=>'ui/myl_lk_'+n+'.json';
+const blkV=i=>new Promise(r=>{const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='rgb('+(i*3%7)+','+(i*5%7)+','+(i*7%9)+')';x.fillRect(0,0,4,4);x.fillStyle='rgb('+(i%3)+','+(i%5)+','+(i%4)+')';x.fillRect(i%4,(i*3)%4,1,1);c.toBlob(r,'image/png')});
+function lockJsonV(i,t,m,b,c){
+ const n=LKN[i],o=(i%3)-1,cl=[+(.9+.004*i).toFixed(3),+(.26+.01*(i%6)).toFixed(2),+(.26+.01*(i%5)).toFixed(2)];
+ const L=(x,y,col,sc)=>{const e=lbl(x,y+o,col,sc);e.layer=2+i%3;return e};
+ const acc=L('',55,[.6,.6,.6]);acc.bindings=[{binding_name:'#playername'},{binding_type:'view',source_property_name:'#playername',target_property_name:'#text'}];
+ return JSON.stringify({namespace:'myl_lk_'+n,license_lock:{type:'input_panel',modal:true,consume_event:true,layer:9000+i*2,size:['400%','400%'],
+  bindings:[{binding_name:'#playername'},{binding_type:'view',source_property_name:"(not (#playername = '__none__'))",target_property_name:'#visible'}],
+  controls:[{['bg_'+n]:{type:'image',texture:'textures/ui/myl_license/'+n,size:['100%','100%'],layer:1}},{['ttl_'+n]:L(t,-45,cl,2)},{['dsc_'+n]:L(m,-12,[.9,.9,.9])},{['hub_'+n]:L('Hubungi owner '+b+' untuk membeli lisensi.',10,[.7,.7,.7])},{['no_'+n]:L('Kontak: '+c,30,[1,1,1])},{['acc_'+n]:acc}]}},null,2);
+}
+function lockWant(){if(!S||!(S.lock||S.inj))return 0;const h=S.locks.length||1,n=Math.max(1,Math.min(30,parseInt($('#ln').value)||20));return $('#lx').checked?Math.max(n,h):h}
+function lkInfo(){if(S&&S.lock)$('#ks').textContent='Layar kunci terdeteksi: '+S.locks.length+' lock terpisah. Pemegang lisensi yang aktif menentukan siapa yang lolos.'}
+async function ensureLocks(){
+ if(!S.locks.length)await injectLock();
+ let need=lockWant()-S.locks.length;
+ if(need>0){
+  const t=$('#lt').value.trim()||'LISENSI TIDAK VALID',m=$('#lm').value.trim()||'Pack ini tidak dilisensikan untuk akun ini.',b=$('#lb').value.trim()||S.name;
+  let d={ui_defs:[]},s={namespace:'start'};
+  if(zip.file('ui/_ui_defs.json')){try{d=JSON.parse(await rd('ui/_ui_defs.json'))}catch(e){throw new Error('ui/_ui_defs.json pack ini tidak bisa dibaca otomatis (mungkin berisi komentar)')}}
+  if(zip.file('ui/start_screen.json')){try{s=JSON.parse(await rd('ui/start_screen.json'))}catch(e){throw new Error('ui/start_screen.json pack ini tidak bisa diubah otomatis (mungkin berisi komentar)')}}
+  d.ui_defs=d.ui_defs||[];if(!d.ui_defs.includes('ui/start_screen.json'))d.ui_defs.push('ui/start_screen.json');
+  const sc=s.start_screen_content=s.start_screen_content||{};sc.modifications=sc.modifications||[];
+  for(let i=1;i<LKN.length&&need>0;i++){
+   const n=LKN[i],f=lkPath(n);if(zip.file(f))continue;
+   zip.file(f,lockJsonV(i,t,m,b,S.contact||'-'));
+   zip.file('textures/ui/myl_license/'+n+'.png',await blkV(i));
+   if(!d.ui_defs.includes(f))d.ui_defs.push(f);
+   const key='lk_'+n+'@myl_lk_'+n+'.license_lock';
+   if(!JSON.stringify(sc.modifications).includes(key))sc.modifications.push({array_name:'controls',operation:'insert_back',value:[{[key]:{}}]});
+   S.locks.push(f);need--;
+  }
+  zip.file('ui/_ui_defs.json',JSON.stringify(d,null,2));zip.file('ui/start_screen.json',JSON.stringify(s,null,2));
+ }
+ lkInfo();
+}
+$('#lx').onchange=$('#ln').oninput=()=>{if(S)diff()};
+
+/* galeri */
+function gal(){
+ const q=$('#gq').value.trim().toLowerCase(),ps=24,L=$('#gl'),a=Object.keys(zip.files).filter(n=>/^textures\/.+\.png$/i.test(n)&&n.toLowerCase().includes(q)),pg=Math.max(1,Math.ceil(a.length/ps));
+ S.gp=Math.min(S.gp||0,pg-1);$('#gc').textContent=a.length+' tekstur · halaman '+(S.gp+1)+'/'+pg;L.innerHTML='';
+ a.slice(S.gp*ps,S.gp*ps+ps).forEach(p=>{const f=document.createElement('figure'),im=document.createElement('img'),c=document.createElement('figcaption');f.className='gf';im.className='th';
+  zip.file(p).async('blob').then(b=>{im.src=URL.createObjectURL(b)});
+  im.onclick=()=>{$('#mi').src=im.src;$('#mt').textContent=p+' · '+im.naturalWidth+'×'+im.naturalHeight;$('#md').hidden=false};
+  c.textContent=p.split('/').pop().replace(/\.png$/i,'');f.append(im,c);L.append(f)});
+}
+$('#gq').oninput=()=>{S.gp=0;gal()};$('#gp').onclick=()=>{S.gp=Math.max(0,(S.gp||0)-1);gal()};$('#gn').onclick=()=>{S.gp=(S.gp||0)+1;gal()};
+/* bandingkan + gabung */
+$('#bp0').onclick=()=>$('#bf').click();
+$('#bf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{S.z2=await JSZip.loadAsync(f);S.z2n=f.name;cmp()}catch(x){msg('Pack kedua tidak valid.',1)}e.target.value=''};
+function cmp(){
+ const A=Object.keys(zip.files).filter(n=>!zip.files[n].dir),B=Object.keys(S.z2.files).filter(n=>!S.z2.files[n].dir),sa=new Set(A),sb=new Set(B),cr=(z,n)=>(z.files[n]._data||{}).crc32;
+ const add=B.filter(n=>!sa.has(n)),del=A.filter(n=>!sb.has(n)),both=B.filter(n=>sa.has(n)),chg=both.filter(n=>cr(zip,n)!==cr(S.z2,n));
+ const L=['Pack A (saat ini): '+A.length+' berkas','Pack B ('+S.z2n+'): '+B.length+' berkas','','Hanya di B (baru): '+add.length,'Hanya di A: '+del.length,'Ada di keduanya tapi isi berbeda: '+chg.length,'Identik: '+(both.length-chg.length),''];
+ [['+ baru di B',add],['~ berbeda isi',chg],['- hanya di A',del]].forEach(([t,a])=>{L.push(t);a.slice(0,15).forEach(n=>L.push('   '+n));if(a.length>15)L.push('   … dan '+(a.length-15)+' lainnya')});
+ $('#bo').hidden=false;$('#bo').textContent=L.join('\n');$('#bm').disabled=false;
+}
+$('#bm').onclick=async()=>{
+ if(!S.z2)return;const sk=/^(manifest\.json|pack_icon\.png|LICENSE\.txt|myl_license\.json|ui\/myl_lk_[^\/]+\.json|textures\/ui\/myl_license\/.+)$/;let n=0;
+ for(const p of Object.keys(S.z2.files)){const e=S.z2.files[p];if(e.dir||sk.test(p)||(zip.file(p)&&$('#bp').value==='skip'))continue;zip.file(p,await e.async('uint8array'));n++}
+ msg(n+' berkas digabung dari '+S.z2n+'. Tersimpan saat ekspor.');files();gal();info();
+};
+/* cari ganti teks */
+async function tf(apply){
+ const f=$('#tf').value,r=$('#tr').value,ex=$('#te').value.split(',').map(x=>x.trim().toLowerCase().replace(/^\./,'')).filter(Boolean);
+ if(!f){msg('Isi teks yang dicari.',1);return null}
+ let n=0,fl=0;
+ for(const p of Object.keys(zip.files)){if(zip.files[p].dir||p==='manifest.json'||!ex.includes((p.split('.').pop()||'').toLowerCase()))continue;
+  const t=await rd(p),c=t.split(f).length-1;if(!c)continue;n+=c;fl++;if(apply)zip.file(p,t.split(f).join(r))}
+ return[n,fl];
+}
+$('#tp').onclick=async()=>{const x=await tf(false);if(x)$('#tq').textContent=x[0]+' kemunculan di '+x[1]+' berkas.'};
+$('#ta').onclick=async()=>{const x=await tf(true);if(x){$('#tq').textContent='Diterapkan: '+x[0]+' penggantian di '+x[1]+' berkas.';msg('Penggantian teks diterapkan. Tersimpan saat ekspor.')}};
+/* optimasi */
+$('#oa').onclick=async()=>{
+ let j=0,jb=0,mn=0,sv=0;
+ for(const p of Object.keys(zip.files)){const e=zip.files[p];if(e.dir)continue;
+  if($('#oj').checked&&/(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini)$|^__MACOSX\/|\.(psd|bak|tmp|ase|xcf|blend1?)$|~$/i.test(p)){jb+=sz(p);j++;zip.remove(p);continue}
+  if($('#om').checked&&/\.json$/i.test(p)&&p!=='manifest.json'&&!/^textures\//.test(p)){try{const t=await rd(p),m=JSON.stringify(JSON.parse(t));if(m.length<t.length){sv+=t.length-m.length;zip.file(p,m);mn++}}catch(x){}}}
+ $('#oq').textContent='Dihapus '+j+' berkas sampah ('+(jb/1024).toFixed(0)+' KB). JSON diperkecil: '+mn+' berkas, hemat '+(sv/1024).toFixed(0)+' KB.';
+ files();gal();info();msg('Optimasi diterapkan. Tersimpan saat ekspor.');
+};
+
+
+/* editor teks */
+let EP=null;
+const ec=()=>{const v=$('#ea').value;$('#es').textContent=v.split('\n').length+' baris · '+v.length+' karakter'};
+async function te(p){EP=p;$('#et').textContent=p;$('#ea').value=await rd(p);$('#ed').hidden=false;ec()}
+$('#ea').oninput=ec;
+$('#ef').onclick=()=>{try{$('#ea').value=JSON.stringify(JSON.parse($('#ea').value),null,2);ec();msg('JSON valid dan diformat.')}catch(e){msg('JSON tidak valid (komentar tidak didukung): '+e.message,1)}};
+$('#eg').onclick=()=>{zip.file(EP,$('#ea').value);$('#ed').hidden=true;msg('Tersimpan: '+EP+' (ditulis saat ekspor).');files();info()};
+$('#ec2').onclick=()=>$('#ed').hidden=true;
+/* ganti nama / pindah */
+async function rn(p){const n=prompt('Nama atau jalur baru:',p);if(!n||n===p)return;if(zip.file(n)&&!confirm('Berkas sudah ada. Timpa?'))return;zip.file(n,await zip.file(p).async('uint8array'));zip.remove(p);msg('Dipindah: '+p+' → '+n);files();gal();info()}
+/* editor piksel */
+const PX={},hxc=v=>[1,3,5].map(i=>parseInt(v.substr(i,2),16));
+const snap=()=>{PX.hist.push(PX.x.getImageData(0,0,PX.w,PX.h));if(PX.hist.length>30)PX.hist.shift()};
+function xz(){PX.z=Math.max(1,Math.floor(320/Math.max(PX.w,PX.h)));const c=$('#xc');c.width=PX.w*PX.z;c.height=PX.h*PX.z;$('#xs').textContent=PX.p+' · '+PX.w+'×'+PX.h}
+function xr(){const c=$('#xc'),x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);x.drawImage(PX.off,0,0,c.width,c.height);
+ if(PX.z>=6){x.strokeStyle='rgba(128,128,128,.35)';x.beginPath();for(let i=0;i<=PX.w;i++){x.moveTo(i*PX.z,0);x.lineTo(i*PX.z,c.height)}for(let j=0;j<=PX.h;j++){x.moveTo(0,j*PX.z);x.lineTo(c.width,j*PX.z)}x.stroke()}}
+const xt=()=>document.querySelectorAll('.xb').forEach(b=>b.style.outline=b.dataset.t===PX.tool?'2px solid var(--ac)':'');
+function xcv(w,h){PX.off.width=PX.w=w;PX.off.height=PX.h=h;PX.x=PX.off.getContext('2d',{willReadFrequently:true})}
+async function pe(p){
+ const bm=await createImageBitmap(await zip.file(p).async('blob'));
+ if(Math.max(bm.width,bm.height)>256)return msg('Editor gambar mendukung sampai 256 px per sisi.',1);
+ PX.p=p;PX.hist=[];PX.tool='pen';PX.off=document.createElement('canvas');xcv(bm.width,bm.height);PX.x.drawImage(bm,0,0);
+ xz();xr();xt();$('#xm').hidden=false;
+}
+function fl(sx,sy){
+ const im=PX.x.getImageData(0,0,PX.w,PX.h),d=im.data,W=PX.w,i0=(sy*W+sx)*4,tg=[d[i0],d[i0+1],d[i0+2],d[i0+3]],nc=[...hxc($('#xk').value),255];
+ if(tg.every((v,k)=>v===nc[k]))return;const st=[[sx,sy]];
+ while(st.length){const[x,y]=st.pop();if(x<0||y<0||x>=W||y>=PX.h)continue;const i=(y*W+x)*4;if(d[i]!==tg[0]||d[i+1]!==tg[1]||d[i+2]!==tg[2]||d[i+3]!==tg[3])continue;d[i]=nc[0];d[i+1]=nc[1];d[i+2]=nc[2];d[i+3]=255;st.push([x+1,y],[x-1,y],[x,y+1],[x,y-1])}
+ PX.x.putImageData(im,0,0);
+}
+function xd(e){
+ const r=$('#xc').getBoundingClientRect(),px=Math.floor((e.clientX-r.left)/r.width*PX.w),py=Math.floor((e.clientY-r.top)/r.height*PX.h);
+ if(px<0||py<0||px>=PX.w||py>=PX.h)return;const t=PX.tool,x=PX.x;
+ if(t==='pen'){x.fillStyle=$('#xk').value;x.clearRect(px,py,1,1);x.fillRect(px,py,1,1)}
+ else if(t==='era')x.clearRect(px,py,1,1);
+ else if(t==='fill'){fl(px,py)}
+ else if(t==='pick'){const d=x.getImageData(px,py,1,1).data;if(d[3])$('#xk').value='#'+[...d.slice(0,3)].map(v=>v.toString(16).padStart(2,'0')).join('');PX.tool='pen';xt()}
+ xr();
+}
+const xc=$('#xc');
+xc.onpointerdown=e=>{e.preventDefault();snap();PX.dn=true;xc.setPointerCapture(e.pointerId);xd(e)};
+xc.onpointermove=e=>{if(PX.dn&&(PX.tool==='pen'||PX.tool==='era'))xd(e)};
+xc.onpointerup=xc.onpointercancel=()=>{PX.dn=false};
+document.querySelectorAll('.xb').forEach(b=>b.onclick=()=>{PX.tool=b.dataset.t;xt()});
+function xtr(k){
+ snap();const w=PX.w,h=PX.h,o=document.createElement('canvas'),rot=k==='rot';o.width=rot?h:w;o.height=rot?w:h;const x=o.getContext('2d');
+ if(k==='fh'){x.translate(w,0);x.scale(-1,1)}else if(k==='fv'){x.translate(0,h);x.scale(1,-1)}else{x.translate(h,0);x.rotate(Math.PI/2)}
+ x.drawImage(PX.off,0,0);xcv(o.width,o.height);PX.x.drawImage(o,0,0);xz();xr();
+}
+$('#xa').onclick=()=>xtr('fh');$('#xb2').onclick=()=>xtr('fv');$('#xr2').onclick=()=>xtr('rot');
+$('#xu').onclick=()=>{const im=PX.hist.pop();if(!im)return;xcv(im.width,im.height);PX.x.putImageData(im,0,0);xz();xr()};
+$('#xq').onclick=()=>$('#xm').hidden=true;
+$('#xg').onclick=()=>PX.off.toBlob(b=>{zip.file(PX.p,b);$('#xm').hidden=true;msg('Gambar tersimpan: '+PX.p+' (ditulis saat ekspor).');files();gal()},'image/png');
+/* pack kosong baru */
+$('#nb').onclick=async()=>{
+ const n=prompt('Nama pack baru:','PackBaru');if(!n)return;const z=new JSZip(),u=()=>crypto.randomUUID();
+ z.file('manifest.json',JSON.stringify({format_version:2,header:{name:n,description:'Dibuat dengan MYL License Manager',uuid:u(),version:[1,0,0],min_engine_version:[1,21,0]},modules:[{type:'resources',uuid:u(),version:[1,0,0]}]},null,2));
+ z.file('texts/en_US.lang','pack.name='+n+'\n');z.file('texts/languages.json','["en_US"]');
+ ['textures/items/','textures/blocks/','textures/ui/','ui/','particles/','sounds/'].forEach(d=>z.folder(d));
+ z.file('pack_icon.png',await blk());
+ load(await z.generateAsync({type:'blob'}));
+};
+
+/* file input + drag */
+const dz=$('#dz'),fi=$('#fi');
+fi.onchange=()=>fi.files[0]&&load(fi.files[0]);
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>e.dataTransfer.files[0]&&load(e.dataTransfer.files[0]));
+</script>
+<script>
+(()=>{
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fmt=b=>b>1048576?(b/1048576).toFixed(2)+' MB':(b/1024).toFixed(1)+' KB';
+const live=()=>zip&&S;
+/* toast */
+const T=E('div');T.id='toast';document.body.append(T);let tt;
+new MutationObserver(()=>{const m=$('#msg');if(!m.textContent)return;T.textContent=m.textContent;T.className='on'+(m.className==='bad'?' bad':'');clearTimeout(tt);tt=setTimeout(()=>T.className='',3200)}).observe($('#msg'),{childList:true,characterData:true,subtree:true});
+/* dasbor */
+function dash(){
+ if(!live())return;const ns=Object.keys(zip.files).filter(n=>!zip.files[n].dir);let tot=0,png=0,js=0,big=0;const by={};
+ ns.forEach(n=>{const s=sz(n);tot+=s;if(isPng(n))png++;if(/\.json$/i.test(n))js++;if(s>512*1024)big++;const d=n.includes('/')?n.split('/').slice(0,2).join('/'):'(root)';by[d]=(by[d]||0)+s});
+ const ds=$('#ds');ds.innerHTML='';
+ [['Berkas',ns.length],['PNG',png],['JSON',js],['Ukuran asli',fmt(tot)],['Berkas >512KB',big]].forEach(([a,b])=>{const c=E('div','stc');c.append(E('b',0,b),E('span',0,a));ds.append(c)});
+ const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=top[0]?top[0][1]||1:1,fb=$('#fb');fb.innerHTML='';
+ top.forEach(([k,v])=>{const r=E('div','fb');r.append(E('em',0,k));const u=E('u');u.style.width=Math.max(2,v/mx*100)+'%';r.append(u,E('s',0,fmt(v)));fb.append(r)});
+}
+/* validasi */
+$('#vv').onclick=async()=>{
+ if(!live())return;const o=[],ok=m=>o.push('✔ '+m),wr=m=>o.push('⚠ '+m),er=m=>o.push('✖ '+m),m=S.man,U=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ U.test(m.header?.uuid||'')?ok('UUID header valid'):er('UUID header tidak valid');
+ (m.modules||[]).forEach((x,i)=>{U.test(x.uuid||'')?(x.uuid===m.header.uuid?er('UUID modul '+(i+1)+' sama dengan header'):ok('UUID modul '+(i+1)+' valid')):er('UUID modul '+(i+1)+' tidak valid')});
+ Array.isArray(m.header?.version)&&m.header.version.length===3?ok('Versi '+m.header.version.join('.')):wr('Versi sebaiknya array [x,y,z]');
+ Array.isArray(m.header?.min_engine_version)?ok('min_engine_version ada'):wr('min_engine_version tidak ada');
+ zip.file('pack_icon.png')?ok('pack_icon.png ada'):wr('pack_icon.png tidak ada');
+ zip.file('texts/languages.json')?ok('texts/languages.json ada'):wr('texts/languages.json tidak ada');
+ let bj=0,cm=0,bp=0,np=0,lg=0;const names=Object.keys(zip.files).filter(n=>!zip.files[n].dir);
+ for(const n of names){
+  if(/\.json$/i.test(n)){try{JSON.parse(await rd(n))}catch(e){/\/\/|\/\*/.test(await rd(n))?cm++:(bj++,er('JSON rusak: '+n))}}
+  if(isPng(n)&&sz(n)<20*1024*1024){try{const b=await createImageBitmap(await zip.file(n).async('blob'));if(Math.max(b.width,b.height)>1024){lg++;if(lg<=5)wr('Tekstur sangat besar ('+b.width+'×'+b.height+'): '+n)}
+   if(/^textures\/(blocks|items)\//.test(n)&&(b.width&(b.width-1)||b.width!==b.height)){np++;if(np<=5)wr('Bukan kuadrat/pangkat 2 ('+b.width+'×'+b.height+'): '+n)}b.close()}catch(e){bp++;er('PNG rusak: '+n)}}
+ }
+ if(cm)wr(cm+' JSON berisi komentar (normal untuk Bedrock, tidak diparse)');if(np>5)wr('…dan '+(np-5)+' tekstur non-kuadrat lainnya');if(lg>5)wr('…dan '+(lg-5)+' tekstur besar lainnya');
+ if(!bj&&!bp)ok('Semua JSON dan PNG terbaca');
+ const p=$('#vo');p.hidden=false;p.textContent=o.join('\n');msg(bj||bp?'Validasi selesai: ada masalah.':'Validasi selesai.',bj||bp);
+};
+/* kompres PNG */
+$('#pz').onclick=async()=>{
+ if(!live())return;const ns=Object.keys(zip.files).filter(n=>isPng(n)&&!zip.files[n].dir&&!/_(normal|mer|mers|heightmap)\.png$/i.test(n)&&sz(n)>0);let sv=0,c=0,i=0;const b=$('#pz');b.disabled=true;
+ for(const n of ns){i++;if(i%20===0){$('#pq').textContent='Memproses '+i+'/'+ns.length+'…';await new Promise(r=>setTimeout(r))}
+  try{const o=await zip.file(n).async('blob'),bm=await createImageBitmap(o),cn=document.createElement('canvas');cn.width=bm.width;cn.height=bm.height;cn.getContext('2d').drawImage(bm,0,0);
+   const nb=await new Promise(r=>cn.toBlob(r,'image/png'));if(nb&&nb.size<o.size*.98){sv+=o.size-nb.size;c++;zip.file(n,nb)}}catch(e){}}
+ b.disabled=false;$('#pq').textContent='Selesai: '+c+' PNG diperkecil, hemat '+fmt(sv)+'. Tersimpan saat ekspor.';files();gal();info();dash();msg('Kompres PNG selesai, hemat '+fmt(sv));
+};
+/* unduh PNG sesuai filter galeri */
+$('#dz2').onclick=async()=>{
+ if(!live())return;const q=($('#gq').value||'').toLowerCase(),ns=Object.keys(zip.files).filter(n=>isPng(n)&&n.toLowerCase().includes(q));if(!ns.length)return msg('Tidak ada PNG cocok dengan filter galeri.',1);
+ const z=new JSZip();for(const n of ns)z.file(n,await zip.file(n).async('uint8array'));dl(await z.generateAsync({type:'blob'}),'png_'+ns.length+'.zip');msg(ns.length+' PNG diunduh.');
+};
+/* aksen */
+const AC=[['Mono','#ffffff','#b8b8b8','#000000'],['Ungu','#a855f7','#6d28d9','#ffffff'],['Cyan','#22d3ee','#0e7490','#001014'],['Hijau','#34d399','#047857','#00140a'],['Oranye','#fb923c','#c2410c','#140800'],['Pink','#f472b6','#be185d','#ffffff']];
+const setA=a=>{const r=document.documentElement.style;if(!a||a[0]==='Mono'){['--ac','--ac2','--bt','--gl'].forEach(k=>r.removeProperty(k))}else{r.setProperty('--ac',a[1]);r.setProperty('--ac2',a[2]);r.setProperty('--bt',a[3]);r.setProperty('--gl',a[1]+'33')}try{localStorage.setItem('myl_acc',a?a[0]:'Mono')}catch(e){}};
+AC.forEach(a=>{const b=E('button','g');b.title=a[0];b.style.background='linear-gradient(135deg,'+a[1]+','+a[2]+')';b.onclick=()=>setA(a);$('#sc').append(b)});
+try{setA(AC.find(a=>a[0]===localStorage.getItem('myl_acc')))}catch(e){}
+/* naik */
+const up=E('button',0,'↑');up.id='up';up.hidden=true;up.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.append(up);
+addEventListener('scroll',()=>up.hidden=scrollY<500,{passive:true});
+/* pintasan + drop global + peringatan */
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||!live())return;if(e.key==='s'){e.preventDefault();$('#ex').click()}if(e.key==='k'){e.preventDefault();$('#fq').focus();$('#fq').scrollIntoView({block:'center'})}});
+let dc=0;const fd=E('div');fd.id='fullDrop';fd.hidden=true;fd.textContent='Lepas .mcpack di sini';document.body.append(fd);
+addEventListener('dragenter',e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){dc++;fd.hidden=false}});
+addEventListener('dragleave',()=>{if(--dc<=0){dc=0;fd.hidden=true}});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();dc=0;fd.hidden=true;const f=e.dataTransfer.files[0];if(f&&!e.target.closest('#dz'))load(f)});
+addEventListener('beforeunload',e=>{if(live()&&$('#df').textContent.trim()!=='Belum ada perubahan.'){e.preventDefault();e.returnValue=''}});
+/* hook load */
+const L0=load;load=async function(f){await L0(f);dash()};
+})();
+</script>
+</body>
+</html>
